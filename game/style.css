@@ -247,7 +247,6 @@ body {
 .pile .pile-label { font-size: 10px; font-weight: 800; letter-spacing: 1.6px; color: var(--ink-dim); }
 #draw-pile { left: 196px; } #discard-pile { right: 196px; }
 #btn-end-turn { position: absolute; right: 48px; bottom: 58px; z-index: 12; }
-#btn-end-turn:disabled { opacity: .45; pointer-events: none; }
 
 /* ---------- draft / shop / rest / event ---------- */
 #choice-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 30px; }
@@ -456,3 +455,19 @@ body { background: #2a0a5e; font-family: "Avenir Next", "Segoe UI", "Noto Sans C
 #map-legend { flex: none; }
 #map-legend { background: rgba(42,10,74,.82); border: 1px solid rgba(255,159,208,.4);
   border-radius: 999px; padding: 5px 18px 7px; margin-top: 8px; align-self: center; }
+
+/* map readability: bigger nodes/icons, clear labels (Erick playtest) */
+.map-node { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-width: 3px; }
+.map-node .node-ico { width: 39px; height: 39px; }
+.map-node.boss { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.map-node.boss .node-ico { width: 58px; height: 58px; }
+.map-node .node-label { top: 50px; font-size: 13px; padding: 2px 9px; border-radius: 999px;
+  background: rgba(30,8,56,.85); border: 1px solid rgba(94,232,181,.45); }
+.map-node.boss .node-label { top: 75px; font-size: 13.5px; border-color: rgba(245,197,66,.6); }
+#map-legend { font-size: 14.5px; gap: 26px; }
+#map-legend .node-ico { width: 24px; height: 24px; }
+
+#map-wrap .screen-title { font-size: 27px; }
+#map-wrap .screen-sub { font-size: 13.5px; margin-top: 2px; }
+#map-board { margin-top: 6px; }
+.map-node.boss .node-label { top: 50%; left: 112%; transform: translateY(-50%); }
