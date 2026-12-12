@@ -1,20 +1,20 @@
 // Relics: badges and gear pinned to your hunter card. Passive, stackable by id once.
 export const RELICS = [
-  { id: 'golden-pin', name: 'Golden Pin', glyph: '📌', price: 160,
+  { id: 'golden-pin', name: 'Golden Pin', price: 160,
     text: 'Start each bounty with 1 extra Energy on turn 1.' },
-  { id: 'lucky-coin', name: 'Lucky U Coin', glyph: '🪙', price: 140,
+  { id: 'lucky-coin', name: 'Lucky U Coin', price: 140,
     text: 'Bounties pay 30% more U coins.' },
-  { id: 'thermos', name: 'Endless Thermos', glyph: '🍵', price: 150,
+  { id: 'thermos', name: 'Endless Thermos', price: 150,
     text: 'Heal 3 HP after every bounty you clear.' },
-  { id: 'badge-of-haste', name: 'Badge of Haste', glyph: '🏅', price: 170,
+  { id: 'badge-of-haste', name: 'Badge of Haste', price: 170,
     text: 'Draw 1 extra card on the first turn of each bounty.' },
-  { id: 'thick-skin', name: 'Thick Skin', glyph: '🦏', price: 145,
+  { id: 'thick-skin', name: 'Thick Skin', price: 145,
     text: 'Start each bounty with 8 Block.' },
-  { id: 'deadline-charm', name: 'Deadline Charm', glyph: '🧿', price: 155,
+  { id: 'deadline-charm', name: 'Deadline Charm', price: 155,
     text: 'Anxiety deals 1 less damage to you each turn (min 0).' },
-  { id: 'sharp-pencil', name: 'Sharp Pencil', glyph: '✏️', price: 165,
+  { id: 'sharp-pencil', name: 'Sharp Pencil', price: 165,
     text: 'Your first attack each bounty deals +6 damage.' },
-  { id: 'vault-key', name: 'Vault Key', glyph: '🗝️', price: 180,
+  { id: 'vault-key', name: 'Vault Key', price: 180,
     text: 'Gain 60 U right now. Shops give 15% off.' },
 ];
 
