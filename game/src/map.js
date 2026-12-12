@@ -1,12 +1,12 @@
 // The tower map: 12 floors of bounty slips with branching paths.
 // Floors 1..11 hold 2-3 nodes each; floor 12 is the single Boss Bounty.
 export const NODE_KINDS = {
-  bounty: { glyph: '📜', label: 'Bounty' },
-  elite: { glyph: '💀', label: 'Elite Bounty' },
-  shop: { glyph: '🛒', label: 'Shop' },
-  rest: { glyph: '🛋️', label: 'Rest' },
-  event: { glyph: '❓', label: 'Mystery' },
-  boss: { glyph: '👑', label: 'BOSS BOUNTY' },
+  bounty: { label: 'Bounty' },
+  elite: { label: 'Elite Bounty' },
+  shop: { label: 'Shop' },
+  rest: { label: 'Rest' },
+  event: { label: 'Mystery' },
+  boss: { label: 'BOSS BOUNTY' },
 };
 
 export function generateMap(rng) {
