@@ -427,3 +427,32 @@ body { background: #2a0a5e; font-family: "Avenir Next", "Segoe UI", "Noto Sans C
 #hand { bottom: 20px; }
 #title-cards { margin-top: 20px; }
 #title-cards .card { scale: .94; }
+
+/* ---------- drawn SVG icons (replace emoji) ---------- */
+.ico { display: inline-block; vertical-align: -0.18em; width: 1.15em; height: 1.15em; }
+.ico-sm { width: 15px; height: 15px; vertical-align: -2px; }
+.ico-hud { width: 19px; height: 19px; vertical-align: -4px; }
+.ico-btn { width: 21px; height: 21px; vertical-align: -4px; }
+.ico-title { width: 34px; height: 34px; vertical-align: -7px; }
+.ico-big { width: 72px; height: 72px; }
+.ico-energy { width: 26px; height: 26px; vertical-align: -4px; }
+.ico-fx { width: 34px; height: 34px; }
+.map-node .node-ico { width: 35px; height: 35px; pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.map-node.boss .node-ico { width: 52px; height: 52px; }
+.map-node.done .node-ico { opacity: .75; }
+.map-node.current { transform: scale(1.14); }
+#map-legend .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+#map-legend .node-ico { width: 22px; height: 22px; }
+.relic-chip .ico { width: 24px; height: 24px; vertical-align: middle; }
+.relic-offer .relic-glyph .ico-big, .event-card .event-glyph .ico-big { display: block; margin: 0 auto; }
+.intent .ico-sm { vertical-align: -3px; }
+.status-chip .ico-sm { vertical-align: -3px; }
+#map-wrap { padding-bottom: 10px; }
+#map-legend { padding-top: 8px; align-items: center; }
+#map-legend .node-ico { width: 20px; height: 20px; }
+#map-wrap { box-sizing: border-box; }
+#map-board { min-height: 0; }
+#map-legend { flex: none; }
+#map-legend { background: rgba(42,10,74,.82); border: 1px solid rgba(255,159,208,.4);
+  border-radius: 999px; padding: 5px 18px 7px; margin-top: 8px; align-self: center; }
