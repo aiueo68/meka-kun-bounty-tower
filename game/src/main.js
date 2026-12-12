@@ -9,6 +9,7 @@ import { newCombat, playCard, endTurn, canPlay, needsTarget, bountyReward } from
 import { paintBackdrop, cardElement, enemyElement, mapHTML, relicChip, payoutHTML, statusChips } from './render.js';
 import { sfx, setMuted, isMuted } from './audio.js';
 import { portraitSVG } from './portraits.js';
+import { iconSVG, nodeIconSVG, relicIconSVG } from './icons.js';
 
 const screen = document.getElementById('screen');
 const fxLayer = document.getElementById('fx-layer');
@@ -123,15 +124,15 @@ function playEvents(events) {
       const p = playerPos();
       const shield = document.createElement('div');
       shield.className = 'shield-pop';
-      shield.textContent = '🛡️';
+      shield.innerHTML = iconSVG('shield', 'ico ico-fx');
       shield.style.left = `${p.x}px`; shield.style.top = `${p.y - 40}px`;
       fxLayer.appendChild(shield);
       setTimeout(() => shield.remove(), 720);
-      floatNum(p.x, p.y - 105, `+${ev.amount} 🛡️`, 'block');
+      floatNum(p.x, p.y - 105, `+${ev.amount} `, 'block');
       sfx.block();
     } else if (ev.type === 'heal' && ev.amount > 0) {
       const p = playerPos();
-      floatNum(p.x, p.y - 90, `+${ev.amount} ♥`, 'heal');
+      floatNum(p.x, p.y - 90, `+${ev.amount} `, 'heal');
       sfx.heal();
     } else if (ev.type === 'gold') {
       const p = playerPos();
@@ -140,10 +141,10 @@ function playEvents(events) {
       sfx.coin();
     } else if (ev.type === 'enemyAnxietyTick') {
       const el = enemyEl(ev.uid);
-      if (el) { const p = stagePos(el); floatNum(p.x, p.y - 95, `😰 -${ev.amount}`, 'dmg'); }
+      if (el) { const p = stagePos(el); floatNum(p.x, p.y - 95, `-${ev.amount}`, 'dmg'); }
     } else if (ev.type === 'playerAnxietyTick') {
       const p = playerPos();
-      floatNum(p.x, p.y - 95, `😰 -${ev.amount}`, 'hurt');
+      floatNum(p.x, p.y - 95, `-${ev.amount}`, 'hurt');
       sfx.hurt();
     }
   }
@@ -163,7 +164,7 @@ function showTitle() {
     <div id="title-tag">A roguelike deckbuilder. Climb <b>12 floors</b> of bounty slips,
       build your deck, and cash out the <b>Final Bounty</b> — if the Deadline Imps let you.</div>
     <div id="title-actions">
-      <button class="big-btn" id="btn-start">🗼 Start Climbing</button>
+      <button class="big-btn" id="btn-start">${iconSVG('tower','ico ico-btn')} Start Climbing</button>
       <button class="ghost-btn" id="btn-how">How to Play</button>
     </div>
     <div id="title-cards"></div>
@@ -200,13 +201,13 @@ function showMap() {
   const nextFloor = run.currentUid ? run.floor + 1 : 1;
   screen.innerHTML = `
   <div id="map-wrap">
-    <div class="screen-title">🗼 The Bounty Tower</div>
+    <div class="screen-title">${iconSVG('tower','ico ico-title')} The Bounty Tower</div>
     <div class="screen-sub">${run.currentUid
       ? `Floor ${run.floor} cleared. Choose your next bounty slip on floor ${nextFloor}.`
       : 'Pick your first bounty slip. Every path leads to the Final Bounty on floor 12.'}</div>
     <div id="map-board">${mapHTML(run.floors, run.currentUid, reach, run.doneUids)}</div>
     <div id="map-legend">
-      ${Object.values(NODE_KINDS).map((k) => `<span>${k.glyph} ${k.label}</span>`).join('')}
+      ${Object.entries(NODE_KINDS).map(([kind, k]) => `<span class="legend-item">${nodeIconSVG(kind)} ${k.label}</span>`).join('')}
     </div>
   </div>`;
   screen.querySelectorAll('.map-node.reachable').forEach((el) => {
@@ -241,8 +242,8 @@ function startCombat(kind) {
   combat = newCombat(run, enemies);
   combat.kind = kind;
   selectedCardUid = null;
-  if (kind === 'boss') { sfx.boss(); toast('👑 FINAL BOUNTY — 300 U on its head!'); }
-  else if (kind === 'elite') toast('💀 Elite Bounty — bigger payout, bigger teeth.');
+  if (kind === 'boss') { sfx.boss(); toast('FINAL BOUNTY — 300 U on its head!'); }
+  else if (kind === 'elite') toast('Elite Bounty — bigger payout, bigger teeth.');
   renderCombat();
 }
 
@@ -254,24 +255,24 @@ function renderCombat() {
   screen.innerHTML = `
   <div id="combat-wrap">
     <div id="enemy-row"></div>
-    <div id="combat-banner">${targeting ? '🎯 Choose a target…' :
-      c.kind === 'boss' ? '👑 FINAL BOUNTY' : `Turn ${c.turn}`}</div>
+    <div id="combat-banner">${targeting ? 'Choose a target…' :
+      c.kind === 'boss' ? iconSVG('boss', 'ico ico-btn') + ' FINAL BOUNTY' : `Turn ${c.turn}`}</div>
     <div id="player-zone">
-      ${c.playerBlock > 0 ? `<div id="player-block">🛡️ ${c.playerBlock}</div>` : ''}
+      ${c.playerBlock > 0 ? `<div id="player-block">${iconSVG('shield','ico ico-sm')} ${c.playerBlock}</div>` : ''}
       <span id="player-body">${portraitSVG('player')}</span>
       <div id="player-name">Bounty Hunter</div>
       <div class="status-row">${statusChips({
         anxiety: c.playerAnxiety, inspiration: c.inspiration, focus: c.focus })}</div>
     </div>
     <div id="hand-zone">
-      <div id="energy-orb"><div><div class="energy-num">⚡${c.energy}</div>
+      <div id="energy-orb"><div><div class="energy-num">${iconSVG('bolt','ico ico-energy')}${c.energy}</div>
         <div class="energy-label">ENERGY</div></div></div>
       <div class="pile" id="draw-pile"><div><div class="pile-num">${c.drawPile.length}</div>
         <div class="pile-label">DRAW</div></div></div>
       <div id="hand"></div>
       <div class="pile" id="discard-pile"><div><div class="pile-num">${c.discardPile.length}</div>
         <div class="pile-label">DISCARD</div></div></div>
-      <button class="big-btn" id="btn-end-turn" ${busy ? 'disabled' : ''}>End Turn ⏭</button>
+      <button class="big-btn" id="btn-end-turn" ${busy ? 'disabled' : ''}>End Turn</button>
     </div>
   </div>`;
 
@@ -307,7 +308,7 @@ function onCardClick(uid, el) {
   if (busy || !combat || combat.over) return;
   const card = combat.hand.find((x) => x.uid === uid);
   if (!card) return;
-  if (!canPlay(combat, card)) { toast('⚡ Not enough energy!'); return; }
+  if (!canPlay(combat, card)) { toast('Not enough energy!'); return; }
   if (needsTarget(card) && combat.enemies.filter((e) => !e.dead).length > 1) {
     selectedCardUid = selectedCardUid === uid ? null : uid;
     sfx.click();
@@ -387,7 +388,7 @@ function onCombatEnd() {
   if (relic) {
     run.relics.push(relic.id);
     if (relic.id === 'vault-key') { run.gold += 60; run.totalEarned += 60; }
-    toast(`${relic.glyph} Relic claimed: ${relic.name}!`);
+    toast(`Relic claimed: ${relic.name}!`);
   }
   if (combat.kind === 'boss') {
     run.elapsedSec = Math.floor((Date.now() - run.startedAt) / 1000);
@@ -403,9 +404,9 @@ function showDraft(reward, relic) {
   const choices = draftChoices(run.rng, 3);
   screen.innerHTML = `
   <div id="choice-wrap">
-    <div class="screen-title">🎉 Bounty Cleared!</div>
+    <div class="screen-title">${iconSVG('trophy','ico ico-title')} Bounty Cleared!</div>
     <div class="reward-line"><span class="coin-ico">U</span> +${reward} U paid into escrow
-      ${relic ? ` · ${relic.glyph} ${relic.name}` : ''}</div>
+      ${relic ? ` · ${relic.name}` : ''}</div>
     <div class="screen-sub">Learn a new skill — pick 1 card for your deck.</div>
     <div id="choice-row"></div>
     <div id="choice-actions">
@@ -418,7 +419,7 @@ function showDraft(reward, relic) {
     el.onclick = () => {
       run.deck.push(card);
       sfx.power();
-      toast(`🎴 ${cardView(card).name} added to your deck!`);
+      toast(`${cardView(card).name} added to your deck!`);
       finishNode();
     };
     row.appendChild(el);
@@ -447,12 +448,12 @@ function showShop() {
     updateHud();
     screen.innerHTML = `
     <div id="choice-wrap">
-      <div class="screen-title">🛒 Bounty Shop</div>
+      <div class="screen-title">${iconSVG('shop','ico ico-title')} Bounty Shop</div>
       <div class="screen-sub">Spend your U. The shopkeeper accepts escrow, tips and gossip.</div>
       <div id="shop-shelf"></div>
       <div id="choice-actions">
         <button class="service-btn" id="btn-remove">
-          <span class="svc-title">🗑️ Remove a Card</span>
+          <span class="svc-title">${iconSVG('trash','ico ico-btn')} Remove a Card</span>
           <span class="svc-sub">Thin your deck · <span class="svc-price">${removePrice} U</span></span>
         </button>
         <button class="big-btn" id="btn-leave">Leave Shop</button>
@@ -466,12 +467,12 @@ function showShop() {
       if (offer.sold) el.classList.add('sold');
       el.onclick = () => {
         if (offer.sold) return;
-        if (run.gold < offer.price) { toast('🪙 Not enough U!'); return; }
+        if (run.gold < offer.price) { toast('Not enough U!'); return; }
         run.gold -= offer.price;
         offer.sold = true;
         run.deck.push(offer.card);
         sfx.coin();
-        toast(`🎴 Bought ${cardView(offer.card).name}!`);
+        toast(`Bought ${cardView(offer.card).name}!`);
         render();
       };
       shelf.appendChild(el);
@@ -480,7 +481,7 @@ function showShop() {
       const el = document.createElement('div');
       el.className = 'relic-offer';
       el.innerHTML = `
-        <span class="relic-glyph">${relicOffer.relic.glyph}</span>
+        <span class="relic-glyph">${relicIconSVG(relicOffer.relic.id, 'ico ico-big')}</span>
         <div class="relic-name">${relicOffer.relic.name}</div>
         <div class="relic-text">${relicOffer.relic.text}</div>
         <div class="card-price${run.gold < relicOffer.price ? ' cant' : ''}">
@@ -488,25 +489,25 @@ function showShop() {
       if (relicOffer.sold) el.style.opacity = '0.35';
       el.onclick = () => {
         if (relicOffer.sold) return;
-        if (run.gold < relicOffer.price) { toast('🪙 Not enough U!'); return; }
+        if (run.gold < relicOffer.price) { toast('Not enough U!'); return; }
         run.gold -= relicOffer.price;
         relicOffer.sold = true;
         run.relics.push(relicOffer.relic.id);
         if (relicOffer.relic.id === 'vault-key') { run.gold += 60; run.totalEarned += 60; }
         sfx.power();
-        toast(`${relicOffer.relic.glyph} ${relicOffer.relic.name} equipped!`);
+        toast(`${relicOffer.relic.name} equipped!`);
         render();
       };
       shelf.appendChild(el);
     }
     document.getElementById('btn-remove').onclick = () => {
-      if (run.gold < removePrice) { toast('🪙 Not enough U!'); return; }
-      showDeckPicker('🗑️ Remove which card?', (card) => {
+      if (run.gold < removePrice) { toast('Not enough U!'); return; }
+      showDeckPicker('Remove which card?', (card) => {
         run.gold -= removePrice;
         run.deck = run.deck.filter((x) => x.uid !== card.uid);
         removePrice += 25;
         sfx.click();
-        toast(`🗑️ ${cardView(card).name} removed from your deck.`);
+        toast(`${cardView(card).name} removed from your deck.`);
         render();
       }, render);
     };
@@ -538,15 +539,15 @@ function showRest() {
   const heal = Math.round(run.maxHp * 0.3);
   screen.innerHTML = `
   <div id="choice-wrap">
-    <div class="screen-title">🛋️ Rest Stop</div>
+    <div class="screen-title">${iconSVG('rest','ico ico-title')} Rest Stop</div>
     <div class="screen-sub">A couch, a kettle, and nobody asking for revisions. Choose one.</div>
     <div id="choice-actions" style="margin-top:60px">
       <button class="service-btn" id="btn-heal">
-        <span class="svc-title">😴 Nap</span>
+        <span class="svc-title">${iconSVG('sofa','ico ico-btn')} Nap</span>
         <span class="svc-sub">Heal ${heal} HP</span>
       </button>
       <button class="service-btn" id="btn-upgrade">
-        <span class="svc-title">🔨 Sharpen a Skill</span>
+        <span class="svc-title">${iconSVG('hammer','ico ico-btn')} Sharpen a Skill</span>
         <span class="svc-sub">Upgrade a card in your deck</span>
       </button>
     </div>
@@ -554,58 +555,58 @@ function showRest() {
   document.getElementById('btn-heal').onclick = () => {
     run.hp = Math.min(run.maxHp, run.hp + heal);
     sfx.heal();
-    toast(`😴 Rested. +${heal} HP.`);
+    toast(`Rested. +${heal} HP.`);
     finishNode();
   };
   document.getElementById('btn-upgrade').onclick = () => {
     const upgradable = run.deck.filter((c) => !c.upgraded);
-    if (!upgradable.length) { toast('✨ Every card is already upgraded!'); return; }
-    showDeckPicker('🔨 Upgrade which card?', (card) => {
+    if (!upgradable.length) { toast('Every card is already upgraded!'); return; }
+    showDeckPicker('Upgrade which card?', (card) => {
       card.upgraded = true;
       sfx.power();
-      toast(`🔨 ${cardView(card).name} upgraded!`);
+      toast(`${cardView(card).name} upgraded!`);
       finishNode();
     }, showRest);
   };
 }
 
 const EVENTS = [
-  { glyph: '🎁', title: 'Mystery Package', text: 'A courier left a parcel addressed to "whoever climbs highest". It rattles like coins. Or teeth.',
+  { icon: 'gift', title: 'Mystery Package', text: 'A courier left a parcel addressed to "whoever climbs highest". It rattles like coins. Or teeth.',
     options: [
-      { label: 'Open it', apply: () => { const g = run.rng.int(40, 90); run.gold += g; run.totalEarned += g; return `🪙 Jackpot-ish: +${g} U inside!`; } },
+      { label: 'Open it', apply: () => { const g = run.rng.int(40, 90); run.gold += g; run.totalEarned += g; return `Jackpot-ish: +${g} U inside!`; } },
       { label: 'Leave it', apply: () => 'You walk on. Somewhere, a courier shrugs.' },
     ] },
-  { glyph: '🧙', title: 'The Old Hunter', text: 'A retired bounty hunter offers to teach you a trick — for a small fee, or a small favour.',
+  { icon: 'wizard', title: 'The Old Hunter', text: 'A retired bounty hunter offers to teach you a trick — for a small fee, or a small favour.',
     options: [
       { label: 'Pay 50 U: learn a rare skill', apply: () => {
-          if (run.gold < 50) return '🪙 You cannot afford the lesson.';
+          if (run.gold < 50) return 'You cannot afford the lesson.';
           run.gold -= 50;
           const rare = draftChoices(run.rng, 6).find((c) => cardView(c).rarity === 'rare') || makeCard('jackpot');
           run.deck.push(rare);
-          return `🎴 Learned ${cardView(rare).name}!`;
+          return `Learned ${cardView(rare).name}!`;
         } },
-      { label: 'Share your lunch: heal 12', apply: () => { run.hp = Math.min(run.maxHp, run.hp + 12); return '🍙 He shares stories. +12 HP.'; } },
+      { label: 'Share your lunch: heal 12', apply: () => { run.hp = Math.min(run.maxHp, run.hp + 12); return 'He shares stories. +12 HP.'; } },
     ] },
-  { glyph: '🎲', title: 'Coin-Flip Shrine', text: 'A shrine to the patron saint of side hustles. Offer U, flip the great coin.',
+  { icon: 'dice', title: 'Coin-Flip Shrine', text: 'A shrine to the patron saint of side hustles. Offer U, flip the great coin.',
     options: [
       { label: 'Offer 40 U: double or nothing', apply: () => {
-          if (run.gold < 40) return '🪙 The shrine ignores empty pockets.';
+          if (run.gold < 40) return 'The shrine ignores empty pockets.';
           run.gold -= 40;
-          if (run.rng.chance(0.55)) { run.gold += 80; run.totalEarned += 40; return '🪙 Heads! +80 U rains down.'; }
-          return '🪙 Tails. The saint keeps your offering.';
+          if (run.rng.chance(0.55)) { run.gold += 80; run.totalEarned += 40; return 'Heads! +80 U rains down.'; }
+          return 'Tails. The saint keeps your offering.';
         } },
-      { label: 'Pray quietly: +1 max HP… +6 max HP', apply: () => { run.maxHp += 6; run.hp += 6; return '🙏 You feel sturdier. +6 max HP.'; } },
+      { label: 'Pray quietly: +1 max HP… +6 max HP', apply: () => { run.maxHp += 6; run.hp += 6; return 'You feel sturdier. +6 max HP.'; } },
     ] },
-  { glyph: '📚', title: 'Forgotten Library', text: 'Dusty ledgers of bounties past. One page is bookmarked with a golden pin.',
+  { icon: 'book', title: 'Forgotten Library', text: 'Dusty ledgers of bounties past. One page is bookmarked with a golden pin.',
     options: [
       { label: 'Study: upgrade a random card', apply: () => {
           const pool = run.deck.filter((c) => !c.upgraded);
-          if (!pool.length) return '📚 Nothing left to learn.';
+          if (!pool.length) return 'Nothing left to learn.';
           const card = run.rng.pick(pool);
           card.upgraded = true;
-          return `🔨 ${cardView(card).name} upgraded by candlelight.`;
+          return `${cardView(card).name} upgraded by candlelight.`;
         } },
-      { label: 'Sell the ledgers: +55 U', apply: () => { run.gold += 55; run.totalEarned += 55; return '🪙 A collector pays +55 U.'; } },
+      { label: 'Sell the ledgers: +55 U', apply: () => { run.gold += 55; run.totalEarned += 55; return 'A collector pays +55 U.'; } },
     ] },
 ];
 
@@ -614,9 +615,9 @@ function showEvent() {
   const ev = run.rng.pick(EVENTS);
   screen.innerHTML = `
   <div id="choice-wrap">
-    <div class="screen-title">❓ Mystery Slip</div>
+    <div class="screen-title">${iconSVG('event','ico ico-title')} Mystery Slip</div>
     <div class="event-card">
-      <span class="event-glyph">${ev.glyph}</span>
+      <span class="event-glyph">${iconSVG(ev.icon, 'ico ico-big')}</span>
       <h3>${ev.title}</h3>
       <p>${ev.text}</p>
       <div class="event-options"></div>
