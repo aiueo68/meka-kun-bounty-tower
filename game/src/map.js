@@ -71,7 +71,7 @@ export function nodeByUid(floors, uid) {
 
 // Layout coordinates (percent) inside the map board; floor 1 at the bottom.
 export function nodePosition(node, rowCount) {
-  const x = 50 + (node.slot - (rowCount - 1) / 2) * 21;
-  const y = 95 - ((node.floor - 1) / 11) * 90;
+  const x = 50 + (node.slot - (rowCount - 1) / 2) * 27;
+  const y = 95 - ((node.floor - 1) / 11) * 89;
   return { x, y };
 }
