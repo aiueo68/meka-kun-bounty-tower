@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meka Kun Bounty Tower — a roguelike deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="backdrop" width="1280" height="760"></canvas>
+  <div id="vignette"></div>
+
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-coin">U</div>
+      <div>
+        <div id="brand-name">meka.kun</div>
+        <div id="brand-sub">BOUNTY TOWER</div>
+      </div>
+    </div>
+    <div id="hud-stats">
+      <div class="hud-pill" id="hud-hp"><span class="hud-ico hp-ico">♥</span><span id="hp-text">72/72</span>
+        <div class="hp-bar"><div id="hp-fill"></div></div>
+      </div>
+      <div class="hud-pill gold"><span class="coin-ico">U</span><span id="gold-text">99</span></div>
+      <div class="hud-pill"><span class="hud-ico">🗼</span><span id="floor-text">Floor 1/12</span></div>
+      <div class="hud-pill"><span class="hud-ico">🎴</span><span id="deck-text">Deck 10</span></div>
+      <div class="hud-pill seed-pill">seed <span id="seed-text">—</span></div>
+    </div>
+    <div id="hud-relics" title="Relics"></div>
+    <button id="btn-sound" class="hud-btn" title="Toggle sound">♪</button>
+    <button id="btn-help" class="hud-btn" title="How to play">?</button>
+  </header>
+
+  <main id="screen"></main>
+
+  <div id="toast"></div>
+  <div id="fx-layer"></div>
+
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>How to climb the Bounty Tower</h2>
+      <p>Every floor is a bounty board on <b>meka.kun</b>. Pick a bounty slip, fight the
+      thing guarding it with your deck, and get paid in <b>U coins</b>.</p>
+      <ul>
+        <li><b>Energy ⚡</b> — you get 3 each turn. Cards cost energy; unspent energy is lost.</li>
+        <li><b>Intent</b> — the icon above an enemy shows what it will do next turn. Plan around it.</li>
+        <li><b>Block 🛡</b> — absorbs damage this turn, then fades (unless you have Focus).</li>
+        <li><b>Statuses</b> — Deadline Anxiety burns HP each turn, Inspiration adds attack damage,
+        Focus keeps your Block.</li>
+        <li><b>Win a bounty</b> → choose 1 of 3 skill cards to add to your deck, collect U coins.</li>
+        <li><b>Shop</b> buys cards, relics and card removal. <b>Rest</b> heals or upgrades a card.</li>
+        <li>Clear floor 12's <b>Boss Bounty</b> to cash out. Death ends the run — the tower keeps your coins.</li>
+      </ul>
+      <p class="modal-note">Keys: 1–9 play a card · Space / Enter end turn · M mute</p>
+      <button id="btn-help-close" class="big-btn">Back to the tower</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
