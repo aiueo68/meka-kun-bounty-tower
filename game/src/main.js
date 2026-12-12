@@ -272,7 +272,7 @@ function renderCombat() {
       <div id="hand"></div>
       <div class="pile" id="discard-pile"><div><div class="pile-num">${c.discardPile.length}</div>
         <div class="pile-label">DISCARD</div></div></div>
-      <button class="big-btn" id="btn-end-turn" ${busy ? 'disabled' : ''}>End Turn</button>
+      <button class="big-btn" id="btn-end-turn">End Turn</button>
     </div>
   </div>`;
 
@@ -331,9 +331,9 @@ function doPlayCard(uid, targetUid, cardEl) {
   const finish = () => {
     const events = playCard(run, combat, uid, targetUid);
     selectedCardUid = null;
+    busy = false;
     renderCombat();
     playEvents(events);
-    busy = false;
     if (combat.over) setTimeout(onCombatEnd, 750);
   };
   if (cardEl) {
@@ -363,9 +363,9 @@ function onEndTurn() {
   selectedCardUid = null;
   sfx.click();
   const events = endTurn(run, combat);
+  busy = false;
   renderCombat();
   playEvents(events);
-  busy = false;
   if (combat.over) setTimeout(onCombatEnd, 800);
 }
 
