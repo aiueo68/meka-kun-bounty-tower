@@ -6,6 +6,7 @@ import { intentOf } from './enemies.js';
 import { relicById } from './relics.js';
 import { portraitSVG } from './portraits.js';
 import { cardArtSVG } from './cardart.js';
+import { iconSVG, nodeIconSVG, relicIconSVG } from './icons.js';
 
 export function paintBackdrop(canvas, seedNum = 7) {
   const ctx = canvas.getContext('2d');
@@ -129,11 +130,11 @@ export function cardElement(card, { price = null, cantAfford = false } = {}) {
 
 export function statusChips({ anxiety = 0, inspiration = 0, focus = 0, weak = 0, block = 0 }) {
   const chips = [];
-  if (block > 0) chips.push(`<span class="status-chip block-chip">🛡️ ${block}</span>`);
-  if (anxiety > 0) chips.push(`<span class="status-chip anxiety">😰 Anxiety ${anxiety}</span>`);
-  if (inspiration > 0) chips.push(`<span class="status-chip inspiration">🌟 +${inspiration}</span>`);
-  if (focus > 0) chips.push(`<span class="status-chip focus">🎯 Focus ${focus}</span>`);
-  if (weak > 0) chips.push(`<span class="status-chip weak">💪 Weak ${weak}</span>`);
+  if (block > 0) chips.push(`<span class="status-chip block-chip">${iconSVG('shield','ico ico-sm')} ${block}</span>`);
+  if (anxiety > 0) chips.push(`<span class="status-chip anxiety">${iconSVG('anxiety','ico ico-sm')} Anxiety ${anxiety}</span>`);
+  if (inspiration > 0) chips.push(`<span class="status-chip inspiration">${iconSVG('star','ico ico-sm')} +${inspiration}</span>`);
+  if (focus > 0) chips.push(`<span class="status-chip focus">${iconSVG('target','ico ico-sm')} Focus ${focus}</span>`);
+  if (weak > 0) chips.push(`<span class="status-chip weak">${iconSVG('weak','ico ico-sm')} Weak ${weak}</span>`);
   return chips.join('');
 }
 
@@ -144,7 +145,7 @@ export function enemyElement(enemy, targetable) {
   el.dataset.uid = enemy.uid;
   const pct = Math.max(0, (enemy.hp / enemy.maxHp) * 100);
   el.innerHTML = `
-    <div class="intent ${intent.kind}">${intent.label}</div>
+    <div class="intent ${intent.kind}">${iconSVG(intent.kind === 'attack' ? 'sword' : intent.kind === 'block' ? 'shield' : intent.kind === 'buff' ? 'buff' : 'anxiety', 'ico ico-sm')} ${intent.label}</div>
     <span class="enemy-body">${portraitSVG(enemy.defId, enemy.uid)}</span>
     <div class="enemy-name">${enemy.name}</div>
     <div class="enemy-hpbar"><div class="enemy-hpfill" style="width:${pct}%"></div>
@@ -176,7 +177,7 @@ export function mapHTML(floors, currentUid, reachableUids, doneUids) {
       doneUids.has(n.uid) ? 'done' : '', n.uid === currentUid ? 'current' : '',
       reachableUids.has(n.uid) ? 'reachable' : ''].join(' ');
     nodes += `<div class="${cls}" data-uid="${n.uid}" style="left:${p.x}%;top:${p.y}%"
-      title="Floor ${n.floor} — ${kind.label}">${kind.glyph}
+      title="Floor ${n.floor} — ${kind.label}">${nodeIconSVG(n.kind)}
       <span class="node-label">${n.kind === 'boss' ? 'BOSS BOUNTY · 300 U' : kind.label}</span></div>`;
   }
   return `<svg id="map-svg">${lines}</svg>${nodes}`;
@@ -184,7 +185,7 @@ export function mapHTML(floors, currentUid, reachableUids, doneUids) {
 
 export function relicChip(relicId) {
   const r = relicById(relicId);
-  return `<div class="relic-chip" title="${r.name} — ${r.text}">${r.glyph}</div>`;
+  return `<div class="relic-chip" title="${r.name} — ${r.text}">${relicIconSVG(r.id)}</div>`;
 }
 
 export function payoutHTML(run, won) {
@@ -205,7 +206,7 @@ export function payoutHTML(run, won) {
         <div class="payout-stamp${won ? '' : ' dead'}">${won ? 'PAID OUT' : 'RUN ENDED'}</div>
         <div class="payout-head">
           <div class="payout-brand">MEKA.KUN · BOUNTY TOWER</div>
-          <h2>${won ? '🏆 Jackpot Claimed!' : '💀 The Tower Keeps It'}</h2>
+          <h2>${iconSVG(won ? 'trophy' : 'elite', 'ico ico-title')} ${won ? 'Jackpot Claimed!' : 'The Tower Keeps It'}</h2>
           <div class="payout-sub">${won
             ? 'The Final Bounty is yours. Every U, earned one slip at a time.'
             : 'Your deck scattered on the stairs. The bounties remain for the next hunter.'}</div>
